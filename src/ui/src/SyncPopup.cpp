@@ -423,7 +423,7 @@ bool SyncPopup::init() {
     settingsBtn->setID("mod-settings-btn");
     settingsBtn->setScale(0.625f);
 
-    m_mainLayer->addChildAtPosition(settingsBtn, Anchor::BottomRight);
+    m_mainLayer->addChildAtPosition(settingsBtn, Anchor::BottomRight, { -22.5f, 22.5f });
 
     return true;
 }
