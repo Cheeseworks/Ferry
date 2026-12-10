@@ -173,3 +173,7 @@ class $modify(FerryAccountLayer, AccountLayer) {
         co_return Ok();
     }
 };
+
+$on_mod(Loaded) {
+    (void)Mod::get()->registerCustomSettingType("kofi", &cw::KofiSettingV3::parse);
+}

@@ -16,14 +16,6 @@ namespace cw::ferry {
         class SyncPopup final : public geode::Popup {
             using TaskResult = arc::Future<geode::Result<>>;
 
-            struct SaveButtonData final {
-                std::string id;
-                std::string text;
-                std::string icon;
-                std::string background;
-                geode::Button::ButtonCallback callback = nullptr;
-            };
-
         private:
             std::atomic<bool> m_inProgress = false;
             geode::Ref<geode::ProcessPopup> m_progressPopup = nullptr;

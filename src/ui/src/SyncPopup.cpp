@@ -135,6 +135,14 @@ bool SyncPopup::init() {
 
     m_mainLayer->addChildAtPosition(menu, Anchor::Center, { 0.0f, 30.0f });
 
+    struct SaveButtonData final {
+        std::string id;
+        ZStringView text;
+        ZStringView icon;
+        ZStringView background;
+        Button::ButtonCallback callback = nullptr;
+    };
+
     auto btns = std::array{
         SaveButtonData{
             "upload-btn",
@@ -144,7 +152,7 @@ bool SyncPopup::init() {
             [this](auto) {
                 if (m_toSync.lock()->empty()) return Notification::create("No option selected", NotificationIcon::Error)->show();
 
-                createQuickPopup(
+                cw::showAlert(
                     "Upload Data",
                     "Sync current settings <cy>with the cloud</c>?\n"
                     "<cr>Currently saved data will be overwritten</c>.",
@@ -181,12 +189,12 @@ bool SyncPopup::init() {
         SaveButtonData{
             "download-btn",
             "Load to Game",
-            "install.png"_gode,
+            "particle_216_001.png",
             "GJ_button_01.png",
             [this](auto) {
                 if (m_toSync.lock()->empty()) return Notification::create("No option selected", NotificationIcon::Error)->show();
 
-                createQuickPopup(
+                cw::showAlert(
                     "Download Data",
                     "Sync cloud-saved settings <cg>to your game</c>?\n"
                     "<cr>Current game settings will be overridden</c>.",
@@ -365,7 +373,7 @@ bool SyncPopup::init() {
             "discord-btn",
             "gj_discordIcon_001.png",
             [](auto) {
-                createQuickPopup(
+                cw::showAlert(
                     "Discord Community",
                     "Join <cd>Cheeseworks</c>'s <cb>Discord server</c>?\n"
                     "<cs>Get help, report bugs, and chat with other players!</c>",

@@ -195,7 +195,7 @@ matjson::Value& save::geode::getSettings(Mod* mod) {
 arc::Future<cw::WebRes> save::geode::mods::uploadSettings() {
     auto res = co_await impl::data::uploadSettings("/v2/upload/mods"_api, save::geode::mods::getAllSettings());
     if (res.getCode() == 413) co_await async::waitForMainThread([]() {
-        createQuickPopup(
+        cw::showAlert(
             "Uh oh!",
             "Looks like your mod settings data is <cr>too large</c> to upload to <cf>Ferry's cloud</c>. Try <cy>uninstalling some mods</c> and try again.",
             "OK",
