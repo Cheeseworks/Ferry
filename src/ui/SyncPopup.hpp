@@ -1,6 +1,6 @@
 #pragma once
 
-#include <rhatt/util/WebRes.hpp>
+#include <rhatt/web.hpp>
 
 #include <Geode/Geode.hpp>
 
