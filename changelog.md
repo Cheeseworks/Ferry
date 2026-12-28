@@ -1,3 +1,6 @@
+# v1.2.3 
+- Hotfix
+
 # v1.2.2 
 - Bumped Geode loader support to `v6.1.0`
 - Integrated [Rat's Library](https://geode-sdk.org/mods/cheeseworks.api) API mod

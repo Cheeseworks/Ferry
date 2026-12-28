@@ -286,7 +286,7 @@ bool SyncPopup::init() {
     auto infoLabel = Label::createRich(
         "Sync your <cg>game settings</c> with <cf>Ferry's cloud service</c>.\n"
         "Saving or loading data will always result in <cr>overrides</c>.",
-        "mdFontB.fnt"_gode
+        cw::font::geode::bold
     );
     infoLabel->setScale(0.4f);
     infoLabel->setAlignment(Label::Alignment::Center);
@@ -387,9 +387,9 @@ bool SyncPopup::init() {
         },
         cw::LinkButton{
             "support-me-btn",
-            "gift.png"_gode,
+            "btn_kofi.png"_rat,
             [](auto) {
-                openSupportPopup(Mod::get());
+                cw::popups::showSupport();
             },
         },
     };
