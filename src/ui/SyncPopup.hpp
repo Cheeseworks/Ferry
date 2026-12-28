@@ -49,7 +49,7 @@ namespace cw::ferry {
             static SyncPopup* create();
         };
 
-        class SyncSelect final : public cocos2d::CCMenu {
+        class SyncSelect final : public cocos2d::CCNode {
             using Callback = geode::Function<void(SyncType, bool)>;
 
         private:

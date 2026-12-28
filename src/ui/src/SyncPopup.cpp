@@ -8,6 +8,7 @@
 
 #include <Geode/Geode.hpp>
 
+#include <Geode/ui/Toggler.hpp>
 #include <Geode/ui/GeodeUI.hpp>
 
 using namespace geode::prelude;
@@ -56,23 +57,21 @@ bool SyncSelect::init(SyncType type, Callback&& cb) {
     m_type = type;
     m_callback = std::move(cb);
 
-    if (!CCMenu::init()) return false;
+    if (!CCNode::init()) return false;
 
     setID(impl::getSyncTypeID(m_type));
     setContentSize({ 50.0f, 32.5f });
     setAnchorPoint(cw::anchor::center);
 
     auto bg = NineSlice::create("black-square.png"_gode);
-    bg->setZOrder(-9);
     bg->setContentSize(getScaledContentSize());
+    bg->setZOrder(-9);
 
     addChildAtPosition(bg, Anchor::Center);
 
-    auto toggle = CCMenuItemExt::createTogglerWithStandardSprites(
+    auto toggle = Toggler::createWithStandardSprites(
         0.825f,
-        [this](CCMenuItemToggler* sender) {
-            auto on = !sender->isToggled();
-
+        [this](auto, bool on) {
             Mod::get()->setSavedValue(impl::getSyncTypeID(m_type), on);
             return m_callback(m_type, on);
         }
